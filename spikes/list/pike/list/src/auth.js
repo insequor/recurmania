@@ -28,7 +28,9 @@ export async function initializeAuth() {
 }
 
 export async function signIn() {
-  if (!isAuthConfigured) throw new Error('Add VITE_ENTRA_CLIENT_ID to .env.local before signing in.');
+  if (!isAuthConfigured) {
+    throw new Error('Set VITE_ENTRA_CLIENT_ID in .env.local locally or as a GitHub Actions repository variable for Pages.');
+  }
   const result = await msal.loginPopup({ scopes: graphScopes });
   activeAccount = result.account;
   msal.setActiveAccount(activeAccount);
