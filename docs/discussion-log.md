@@ -27,3 +27,10 @@ Append concise, dated summaries of decisions, rationale, and unresolved question
 - User requested the current page at `/s/list/pike/list/` and a repository layout that supports multiple spikes before the main app exists.
 - Current prototype source is organized under `spikes/list/pike/list/`; reserve `app/` for the future main application.
 - GitHub Pages build output will retain the requested nested route. The current Pages workflow publishes this spike only; extend it when the main app is ready.
+
+## 2026-12-07 — GitHub Pages enabled
+
+- User made the GitHub repository public so Pages could be used on the current plan.
+- GitHub Pages was configured to use GitHub Actions; a manual workflow run completed successfully.
+- Verified the deployed prototype at `https://insequor.github.io/recurmania/s/list/pike/list/`.
+- Microsoft sign-in is still in setup mode until the Entra SPA registration and `VITE_ENTRA_CLIENT_ID` Actions variable are configured.
