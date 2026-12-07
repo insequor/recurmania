@@ -5,7 +5,7 @@ import { defineConfig } from 'vite';
 const repositoryRoot = fileURLToPath(new URL('.', import.meta.url));
 const repositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1];
 const pagesBase = process.env.GITHUB_ACTIONS === 'true' && repositoryName
-  ? `/${repositoryName}/s/list/pike/list/`
+  ? `/${repositoryName}/spikes/list/`
   : '/';
 
 export default defineConfig({
@@ -13,7 +13,7 @@ export default defineConfig({
   envDir: repositoryRoot,
   base: pagesBase,
   build: {
-    outDir: resolve(repositoryRoot, 'dist/s/list/pike/list'),
+    outDir: resolve(repositoryRoot, 'dist/spikes/list'),
     emptyOutDir: true,
   },
 });

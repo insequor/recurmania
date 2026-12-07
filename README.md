@@ -2,7 +2,7 @@
 
 Recurrent activity management, with an AI twist.
 
-This repository is organized for the future main app and small, separately deployable experiments (“spikes”). The current notes-and-images prototype is served at [`/s/list/pike/list/`](https://insequor.github.io/recurmania/s/list/pike/list/).
+This repository is organized for the future main app and small, separately deployable experiments (“spikes”). The current notes-and-images prototype is served at [`/spikes/list/`](https://insequor.github.io/recurmania/spikes/list/).
 
 ## Repository layout
 
@@ -16,7 +16,7 @@ See the [List / Pike / List spike guide](spikes/list/pike/list/README.md) for ru
 
 ## Development
 
-Requirements: Node.js 22 or newer and npm. From the repository root, run `npm install`, then `npm run dev` to start the current spike locally. Run `npm run build` to generate the Pages artifact under `dist/s/list/pike/list/`.
+Requirements: Node.js 22 or newer and npm. From the repository root, run `npm install`, then `npm run dev` to start the current spike locally. Run `npm run build` to generate the Pages artifact under `dist/spikes/list/`.
 
 GitHub Pages should use **GitHub Actions** as the build source. The workflow currently publishes this spike; when the main app is ready, extend the build to publish it at the site root while keeping each spike under its own route.
 

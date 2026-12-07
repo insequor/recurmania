@@ -24,13 +24,19 @@ Append concise, dated summaries of decisions, rationale, and unresolved question
 
 ## 2026-12-07 — Spike organization
 
-- User requested the current page at `/s/list/pike/list/` and a repository layout that supports multiple spikes before the main app exists.
+- User initially requested the current page at `/s/list/pike/list/` and a repository layout that supports multiple spikes before the main app exists.
 - Current prototype source is organized under `spikes/list/pike/list/`; reserve `app/` for the future main application.
-- GitHub Pages build output will retain the requested nested route. The current Pages workflow publishes this spike only; extend it when the main app is ready.
+- GitHub Pages build output retains each spike route. The current Pages workflow publishes this spike only; extend it when the main app is ready.
 
 ## 2026-12-07 — GitHub Pages enabled
 
 - User made the GitHub repository public so Pages could be used on the current plan.
 - GitHub Pages was configured to use GitHub Actions; a manual workflow run completed successfully.
-- Verified the deployed prototype at `https://insequor.github.io/recurmania/s/list/pike/list/`.
+- The initial route was deployed at `https://insequor.github.io/recurmania/s/list/pike/list/`.
 - Microsoft sign-in is still in setup mode until the Entra SPA registration and `VITE_ENTRA_CLIENT_ID` Actions variable are configured.
+
+## 2026-12-07 — Spike URL correction
+
+- User corrected the public route: serve the current list spike at `/spikes/list/` instead of `/s/list/pike/list/`.
+- Keep the implementation source isolated at `spikes/list/pike/list/`; emit its Pages artifact at `dist/spikes/list/`.
+- For MSAL, the full production SPA redirect URI is `https://insequor.github.io/recurmania/spikes/list/`.

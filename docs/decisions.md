@@ -28,11 +28,11 @@ Use this file for current, accepted decisions. Add new entries with a date and s
 ## 2026-12-07 — Spike route and repository layout
 
 - Keep the future main app separate from experiments: reserve `app/` for the main application and place prototypes under `spikes/<area>/<name>/`.
-- The current List / Pike / List prototype is stored in `spikes/list/pike/list/` and deployed at `/s/list/pike/list/` on the GitHub Pages site.
+- The current List prototype source is isolated under `spikes/list/pike/list/` and deployed at `/spikes/list/` on the GitHub Pages site.
 - Build output preserves the route hierarchy so additional spikes and the eventual root app can share one Pages artifact without colliding.
 
 ## 2026-12-07 — Public repository for GitHub Pages
 
 - The user chose to make the GitHub repository public to enable GitHub Pages on the current plan.
 - Keep user content out of the repository and static-site build. Per-user app data remains in OneDrive; the client ID is public configuration, and no secret is committed.
-- Pages is enabled with GitHub Actions and the List / Pike / List route has been verified live.
+- Pages is enabled with GitHub Actions. Its initial List / Pike / List route has been superseded by the user's requested `/spikes/list/` route.
