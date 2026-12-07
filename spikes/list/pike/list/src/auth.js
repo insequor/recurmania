@@ -2,7 +2,7 @@ import { InteractionRequiredAuthError, PublicClientApplication } from '@azure/ms
 
 const clientId = import.meta.env.VITE_ENTRA_CLIENT_ID?.trim();
 const graphScopes = ['Files.ReadWrite.AppFolder'];
-const redirectUri = new URL(import.meta.env.BASE_URL, window.location.origin).toString();
+const redirectUri = new URL(import.meta.env.VITE_ENTRA_REDIRECT_URI, window.location.origin).toString();
 
 const msal = new PublicClientApplication({
   auth: {
