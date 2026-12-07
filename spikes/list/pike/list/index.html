@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta name="description" content="A private, personal space for habits and notes." />
+    <title>Little Things — your personal space</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Little Things home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>little things</span>
+        </a>
+        <div class="account-area">
+          <span id="account-label" class="account-label">Not signed in</span>
+          <button id="auth-button" class="button button-quiet" type="button">Sign in</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">A small space, just for you</p>
+          <h1 id="page-title">Make room for <em>the little things.</em></h1>
+          <p class="intro-copy">Keep a few notes, moments, or images together. Your space is private to your Microsoft account.</p>
+        </section>
+
+        <section id="setup-notice" class="notice notice-warm" role="status" hidden>
+          <span class="notice-icon" aria-hidden="true">✦</span>
+          <div>
+            <strong>One small setup step</strong>
+            <p>Add your Microsoft app registration ID to <span class="text-code">.env.local</span> to turn on sign-in. See the spike README for setup details.</p>
+          </div>
+        </section>
+
+        <section id="signed-out-panel" class="welcome-card" aria-labelledby="welcome-title">
+          <div class="welcome-art" aria-hidden="true">
+            <span class="sun">☼</span>
+            <span class="leaf leaf-one">〰</span>
+            <span class="leaf leaf-two">〰</span>
+            <span class="art-caption">a place to begin</span>
+          </div>
+          <div class="welcome-content">
+            <p class="eyebrow">Your own corner</p>
+            <h2 id="welcome-title">Start with one thing.</h2>
+            <p>Sign in with a personal Microsoft account. Your entries and image files are saved in a private app folder in your OneDrive.</p>
+            <button id="welcome-signin" class="button button-primary" type="button">Continue with Microsoft <span aria-hidden="true">↗</span></button>
+            <p class="microcopy">Your files live in a private OneDrive app folder. You can revoke this app’s access from your Microsoft account settings.</p>
+          </div>
+        </section>
+
+        <section id="workspace" class="workspace" hidden aria-labelledby="workspace-title">
+          <div class="workspace-heading">
+            <div>
+              <p class="eyebrow">Your collection</p>
+              <h2 id="workspace-title">A little list</h2>
+            </div>
+            <span id="entry-count" class="count-pill">0 notes</span>
+          </div>
+
+          <form id="entry-form" class="entry-form">
+            <label class="field field-title">
+              <span>What would you like to remember?</span>
+              <input id="entry-title" name="title" maxlength="80" placeholder="A small win, a new idea…" required />
+            </label>
+            <label class="field field-notes">
+              <span>A few details <small>(optional)</small></span>
+              <textarea id="entry-notes" name="notes" rows="2" maxlength="500" placeholder="Add a little context"></textarea>
+            </label>
+            <div class="form-footer">
+              <label class="upload-control" for="entry-image">
+                <span aria-hidden="true">＋</span> Add an image
+                <input id="entry-image" name="image" type="file" accept="image/*" />
+              </label>
+              <span id="file-name" class="file-name">No image selected</span>
+              <button id="add-entry" class="button button-primary" type="submit">Save note <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true">✿</span>
+            <p>Your list is a blank page. Add the first little thing above.</p>
+          </div>
+          <div id="entries-list" class="entries-list" aria-live="polite"></div>
+        </section>
+
+        <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+      </main>
+
+      <footer class="site-footer">
+        <span>Made for the things worth keeping.</span>
+        <span>Private by default <span aria-hidden="true">·</span> saved to your OneDrive</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
