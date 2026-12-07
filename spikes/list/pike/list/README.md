@@ -15,11 +15,14 @@ Without a client ID, the signed-out page loads with a setup notice, but sign-in 
 
 ## Microsoft app registration
 
-Configure an Entra app registration for **Personal Microsoft accounts** as a **Single-page application (SPA)**. Register both the local Vite origin (usually `http://localhost:5173/`) and the production redirect URI:
+Configure an Entra app registration for **Personal Microsoft accounts** as a **Single-page application (SPA)**. MSAL Browser v5 uses one shared redirect-bridge page for all spikes. Register these two redirect URIs:
 
-`https://insequor.github.io/recurmania/spikes/list/`
+- Local development: `http://localhost:5173/auth/redirect.html`
+- GitHub Pages: `https://insequor.github.io/recurmania/auth/redirect.html`
 
 Grant the delegated Microsoft Graph permission `Files.ReadWrite.AppFolder`. Set `VITE_ENTRA_CLIENT_ID` as a GitHub Actions repository variable for the deployment build: open the repository's **Settings → Secrets and variables → Actions → Variables**, choose **New repository variable**, use the name `VITE_ENTRA_CLIENT_ID`, and set the Application (client) ID as its value. This client ID is public configuration, not a secret. Do not put client secrets or access tokens in the frontend.
+
+The shared redirect page is emitted at the site root by the Vite build and contains only MSAL's redirect bridge. Keep it as the redirect URI for future spikes; their application pages do not need individual Entra registrations.
 
 ## Prototype limits
 

@@ -40,3 +40,10 @@ Append concise, dated summaries of decisions, rationale, and unresolved question
 - User corrected the public route: serve the current list spike at `/spikes/list/` instead of `/s/list/pike/list/`.
 - Keep the implementation source isolated at `spikes/list/pike/list/`; emit its Pages artifact at `dist/spikes/list/`.
 - For MSAL, the full production SPA redirect URI is `https://insequor.github.io/recurmania/spikes/list/`.
+
+## 2026-12-08 — Shared MSAL callback
+
+- User added production/local redirect URIs and asked how to avoid one Entra URI per spike.
+- User confirmed the shared callback URIs have been added to the Entra app registration.
+- Adopt one shared static callback at `/auth/redirect.html`, implemented with the MSAL Browser v5 redirect bridge. Register only this callback URI for production and its localhost equivalent for development.
+- Keep per-user sign-in and OneDrive access in each spike; the shared page only relays the auth response.
