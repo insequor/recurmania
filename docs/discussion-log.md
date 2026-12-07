@@ -1,0 +1,29 @@
+# Discussion log
+
+Append concise, dated summaries of decisions, rationale, and unresolved questions. Do not copy secrets, access tokens, or personal data into this file.
+
+## 2026-12-07 — Initial scope
+
+- User wants a simple static web app that can grow from a table or image-upload use case.
+- User is comfortable with JavaScript and Python, prefers not to use React.
+- Agreed first identity scope: personal Microsoft accounts; each person sees their own data.
+- Proposed and accepted starter stack: vanilla JavaScript/HTML/CSS, Vite, MSAL Browser, Microsoft Graph, GitHub Pages.
+- Work starts in the existing local `habits` folder; the user will create the GitLab repository and push later.
+- User supplied `https://github.com/insequor/recurmania.git` as the repository to use; it is configured locally as `origin`.
+- User confirmed GitHub Pages as hosting. This supersedes the earlier GitLab Pages choice; use GitHub Actions to deploy the static build.
+- GitHub remote authentication is working: `origin/main` was fetched and the starter work is on `feature/github-pages-starter`, based on that initial commit. The starter files are not committed or pushed yet.
+- User wants project discussions and decisions captured in Markdown until additional collaboration tools are set up.
+- User plans to bring Beads. GitHub CLI (`gh`) and browser-testing options are documented in [tool access checklist](tools-access.md).
+
+## Open questions
+
+- Which display name and visual direction should replace the temporary “Little Things” branding?
+- Which browsers/devices should be the supported baseline?
+- When Beads is available, how should its tasks link to the Markdown decision log and GitHub issues?
+- Decide the product scope, framework, and startup/deployment path for the future main app when that work begins.
+
+## 2026-12-07 — Spike organization
+
+- User requested the current page at `/s/list/pike/list/` and a repository layout that supports multiple spikes before the main app exists.
+- Current prototype source is organized under `spikes/list/pike/list/`; reserve `app/` for the future main application.
+- GitHub Pages build output will retain the requested nested route. The current Pages workflow publishes this spike only; extend it when the main app is ready.
